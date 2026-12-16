@@ -15,10 +15,12 @@ import {
 import { Avatar } from "@/components/Avatar";
 import { ProfileHeader } from "@/components/ProfileHeader";
 import { colors } from "@/constants/colors";
+import { usePullToRefresh } from "@/hooks/usePullToRefresh";
 import { useUserPosts } from "@/hooks/useUserPosts";
 import { Profile } from "@/types/profile";
 import { compactNumber } from "@/utils/format";
 import { FollowButton } from "./FollowButton";
+import { PullIndicator } from "./PullIndicator";
 
 function Stat({ value, label }: { value: number; label: string }) {
   return (
@@ -37,7 +39,13 @@ export function ProfileScreen({
   isMe: boolean;
 }) {
   const router = useRouter();
-  const { data, isLoading } = useUserPosts(profile.uid);
+  const { data, isLoading, refetch } = useUserPosts(profile.uid);
+
+  const {
+    webProps,
+    pull,
+    refreshing: pulling,
+  } = usePullToRefresh(() => refetch());
 
   const shareProfile = async () => {
     const url = Linking.createURL(`/user/${profile.uid}`);
@@ -88,7 +96,9 @@ export function ProfileScreen({
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <ProfileHeader username={profile.username} isMe={isMe} />
+      <PullIndicator pull={pull} refreshing={pulling} />
       <FlatList
+        {...webProps}
         data={data?.posts ?? []}
         keyExtractor={(p) => p.id}
         numColumns={3}
