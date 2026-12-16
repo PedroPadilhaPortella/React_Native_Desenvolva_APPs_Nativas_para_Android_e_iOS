@@ -25,14 +25,6 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="reels"
-        options={{
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="play-circle-outline" color={color} size={size} />
-          ),
-        }}
-      />
-      <Tabs.Screen
         name="messages"
         options={{
           tabBarIcon: ({ color, size }) => (
