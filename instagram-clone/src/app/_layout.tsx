@@ -1,5 +1,6 @@
 import { colors } from "@/constants/colors";
 import { AuthProvider, useAuth } from "@/providers/AuthProvider";
+import { ChatProvider } from "@/providers/ChatProvider";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
 import { SplashScreen, Stack } from "expo-router";
@@ -65,7 +66,9 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <RootNavigator />
+        <ChatProvider>
+          <RootNavigator />
+        </ChatProvider>
       </AuthProvider>
     </QueryClientProvider>
   );

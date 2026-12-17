@@ -2,12 +2,19 @@ import { colors } from "@/constants/colors";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
-type Props = {
+type CommentInputProps = {
   onSubmit: (text: string) => void;
   disabled?: boolean;
+  placeholder?: string;
+  buttonLabel?: string;
 };
 
-export function CommentInput({ onSubmit, disabled }: Props) {
+export function CommentInput({
+  onSubmit,
+  disabled,
+  placeholder = "Adicione um comentário...",
+  buttonLabel = "Publicar",
+}: CommentInputProps) {
   const [text, setText] = useState("");
   const canSend = text.trim().length > 0 && !disabled;
 
@@ -23,14 +30,14 @@ export function CommentInput({ onSubmit, disabled }: Props) {
         style={styles.input}
         value={text}
         onChangeText={setText}
-        placeholder="Adicione um comentário..."
+        placeholder={placeholder}
         placeholderTextColor={colors.textMuted}
         multiline
         maxLength={500}
       />
       <Pressable onPress={send} disabled={!canSend} hitSlop={8}>
         <Text style={[styles.send, !canSend && styles.sendDisabled]}>
-          Publicar
+          {buttonLabel}
         </Text>
       </Pressable>
     </View>
@@ -49,7 +56,9 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
+    minHeight: 40,
     maxHeight: 100,
+    textAlignVertical: "center",
     color: colors.text,
     backgroundColor: colors.border,
     borderRadius: 20,

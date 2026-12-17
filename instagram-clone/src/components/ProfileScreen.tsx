@@ -17,8 +17,11 @@ import { ProfileHeader } from "@/components/ProfileHeader";
 import { colors } from "@/constants/colors";
 import { usePullToRefresh } from "@/hooks/usePullToRefresh";
 import { useUserPosts } from "@/hooks/useUserPosts";
+import { useAuth } from "@/providers/AuthProvider";
+import { getConvId } from "@/services/chat";
 import { Profile } from "@/types/profile";
 import { compactNumber } from "@/utils/format";
+import { Ionicons } from "@expo/vector-icons";
 import { FollowButton } from "./FollowButton";
 import { PullIndicator } from "./PullIndicator";
 
@@ -40,6 +43,7 @@ export function ProfileScreen({
 }) {
   const router = useRouter();
   const { data, isLoading, refetch } = useUserPosts(profile.uid);
+  const { user } = useAuth();
 
   const {
     webProps,
@@ -77,17 +81,36 @@ export function ProfileScreen({
       </View>
 
       <View style={styles.buttons}>
-        {isMe && (
+        {isMe ? (
           <Pressable
             style={styles.btn}
             onPress={() => router.push("/edit-profile")}
           >
-            <Text style={styles.btnText}>Editar perfil</Text>
+            <Text style={styles.btnText} numberOfLines={1}>
+              Editar perfil
+            </Text>
           </Pressable>
+        ) : (
+          <>
+            <View style={styles.slot}>
+              <FollowButton target={profile.uid} />
+            </View>
+            {user && (
+              <Pressable
+                style={styles.btn}
+                onPress={() =>
+                  router.push(`/chat/${getConvId(user.uid, profile.uid)}`)
+                }
+              >
+                <Text style={styles.btnText} numberOfLines={1}>
+                  Mensagem
+                </Text>
+              </Pressable>
+            )}
+          </>
         )}
-        {!isMe && <FollowButton target={profile.uid} />}
-        <Pressable style={styles.btn} onPress={shareProfile}>
-          <Text style={styles.btnText}>Compartilhar perfil</Text>
+        <Pressable style={styles.iconBtn} onPress={shareProfile} hitSlop={6}>
+          <Ionicons name="share-outline" size={18} color={colors.text} />
         </Pressable>
       </View>
     </View>
@@ -137,14 +160,24 @@ const styles = StyleSheet.create({
   name: { color: colors.text, fontWeight: "700" },
   bio: { color: colors.text },
   buttons: { flexDirection: "row", gap: 8, padding: 16 },
+  slot: { flex: 1 },
   btn: {
     flex: 1,
+    height: 34,
     backgroundColor: colors.border,
     borderRadius: 8,
-    paddingVertical: 8,
     alignItems: "center",
+    justifyContent: "center",
   },
-  btnText: { color: colors.text, fontWeight: "600" },
+  btnText: { color: colors.text, fontWeight: "600", textAlign: "center" },
+  iconBtn: {
+    width: 40,
+    height: 34,
+    backgroundColor: colors.border,
+    borderRadius: 8,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   cell: { width: "33.333%", aspectRatio: 1, padding: 1 },
   empty: { color: colors.textMuted, textAlign: "center", marginTop: 24 },
 });
