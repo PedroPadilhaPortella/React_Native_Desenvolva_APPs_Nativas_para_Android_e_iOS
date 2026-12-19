@@ -1,4 +1,5 @@
 import { Avatar } from "@/components/Avatar";
+import { FeedHeader } from "@/components/FeedHeader";
 import { colors } from "@/constants/colors";
 import { useUser } from "@/hooks/useUser";
 import { useAuth } from "@/providers/AuthProvider";
@@ -48,6 +49,7 @@ export default function Messages() {
 
   return (
     <View style={styles.container}>
+      <FeedHeader />
       <Text style={[styles.title, { paddingTop: top + 12 }]}>Mensagens</Text>
       {loading ? (
         <ActivityIndicator color={colors.text} style={{ marginTop: 32 }} />

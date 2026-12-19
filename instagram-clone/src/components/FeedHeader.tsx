@@ -4,11 +4,7 @@ import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-type Props = {
-  unreadCount?: number;
-};
-
-export function FeedHeader({ unreadCount = 0 }: Props) {
+export function FeedHeader() {
   const { top } = useSafeAreaInsets();
   const router = useRouter();
 
@@ -19,20 +15,10 @@ export function FeedHeader({ unreadCount = 0 }: Props) {
       </Pressable>
 
       <View style={styles.logoRow}>
-        <Text style={styles.logo}>Instagram</Text>
-        <Ionicons name="chevron-down" size={16} color={colors.text} />
+        <Text style={styles.logo}>Post It</Text>
       </View>
 
-      <Pressable hitSlop={10} onPress={() => router.push("/notifications")}>
-        <Ionicons name="heart-outline" size={28} color={colors.text} />
-        {unreadCount > 0 && (
-          <View style={styles.badge}>
-            <Text style={styles.badgeText}>
-              {unreadCount > 9 ? "9+" : unreadCount}
-            </Text>
-          </View>
-        )}
-      </Pressable>
+      <View></View>
     </View>
   );
 }
@@ -47,7 +33,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
   logoRow: { flexDirection: "row", alignItems: "center", gap: 4 },
-  logo: { fontFamily: "Shelter", fontSize: 28, color: colors.text },
+  logo: { fontFamily: "Lato", fontSize: 28, color: colors.text },
   badge: {
     position: "absolute",
     top: -4,

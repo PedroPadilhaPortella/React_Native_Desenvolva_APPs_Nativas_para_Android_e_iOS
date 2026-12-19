@@ -4,11 +4,11 @@ import { signIn } from "@/services/auth";
 import { Link } from "expo-router";
 import { useState } from "react";
 import {
-    ActivityIndicator,
-    Pressable,
-    Text,
-    TextInput,
-    View,
+  ActivityIndicator,
+  Pressable,
+  Text,
+  TextInput,
+  View,
 } from "react-native";
 
 export default function Login() {
@@ -35,7 +35,7 @@ export default function Login() {
 
   return (
     <View style={s.container}>
-      <Text style={s.logo}>Instagram</Text>
+      <Text style={s.logo}>Post It</Text>
       <TextInput
         style={s.input}
         placeholder="E-mail"

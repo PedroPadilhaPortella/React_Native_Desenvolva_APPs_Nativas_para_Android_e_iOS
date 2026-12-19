@@ -34,7 +34,7 @@ export default function Feed() {
 
   return (
     <View style={styles.container}>
-      <FeedHeader unreadCount={3} />
+      <FeedHeader />
 
       {isLoading ? (
         <ActivityIndicator style={{ marginTop: 40 }} color={colors.text} />

@@ -24,7 +24,6 @@ function RootNavigator() {
       <Stack.Protected guard={!!user}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="new-post" options={{ presentation: "modal" }} />
-        <Stack.Screen name="notifications" />
         <Stack.Screen
           name="post/[id]/comments"
           options={{

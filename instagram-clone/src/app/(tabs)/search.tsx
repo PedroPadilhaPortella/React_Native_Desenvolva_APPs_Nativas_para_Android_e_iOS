@@ -1,4 +1,5 @@
 import { Avatar } from "@/components/Avatar";
+import { FeedHeader } from "@/components/FeedHeader";
 import { colors } from "@/constants/colors";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useSearchUsers } from "@/hooks/useSearchUsers";
@@ -29,6 +30,7 @@ export default function Search() {
 
   return (
     <View style={styles.container}>
+      <FeedHeader />
       <View style={[styles.header, { paddingTop: top + 8 }]}>
         <View style={styles.inputBox}>
           <Ionicons name="search" size={18} color={colors.textMuted} />

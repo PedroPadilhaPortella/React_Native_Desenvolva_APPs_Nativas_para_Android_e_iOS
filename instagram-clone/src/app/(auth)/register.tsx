@@ -44,7 +44,7 @@ export default function Register() {
 
   return (
     <View style={s.container}>
-      <Text style={s.logo}>Instagram</Text>
+      <Text style={s.logo}>Post It</Text>
       <TextInput
         style={s.input}
         placeholder="Nome de usuário"
